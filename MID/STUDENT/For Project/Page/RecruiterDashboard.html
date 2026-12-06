@@ -11,7 +11,6 @@
 
 <div class="dashboard-card">
 
-    
     <div class="top-header">
         <div class="header-title">
             <h2>Recruiter AI Dashboard</h2>
@@ -21,13 +20,12 @@
             <button class="tab-btn active" onclick="switchTab('applicants', this)">Applicants</button>
             <button class="tab-btn" onclick="switchTab('ai', this)">AI Assistant</button>
             <button class="tab-btn" onclick="switchTab('jobPost', this)">Job Post</button>
+            <button class="tab-btn" onclick="switchTab('profile', this)">Profile</button>
         </div>
     </div>
 
-    
     <div id="tab-applicants" class="tab-content active">
 
-        
         <div class="filter-bar">
             <div class="filter-pills">
                 <button class="filter-pill active" onclick="filterCandidates('All', this)">All</button>
@@ -42,17 +40,10 @@
             </select>
         </div>
 
-        
-        <div class="candidate-list" id="candidateList">
-            
-        </div>
+        <div class="candidate-list" id="candidateList"></div>
 
-        
-        <div class="detail-panel" id="detailPanel">
-            
-        </div>
+        <div class="detail-panel" id="detailPanel"></div>
 
-        
         <div class="chart-card">
             <div class="chart-title">Candidate Match Scores</div>
             <div class="chart-grid">
@@ -62,19 +53,14 @@
                     <span>0</span>
                 </div>
                 <div class="chart-body">
-                    <div class="chart-bars" id="chartBars">
-                        
-                    </div>
-                    <div class="x-axis" id="xAxis">
-                        
-                    </div>
+                    <div class="chart-bars" id="chartBars"></div>
+                    <div class="x-axis" id="xAxis"></div>
                 </div>
             </div>
         </div>
 
     </div>
 
-    
     <div id="tab-ai" class="tab-content">
         <div class="ai-card">
             <h3>AI Job Description Optimizer</h3>
@@ -96,7 +82,6 @@
         </div>
     </div>
 
-    
     <div id="tab-jobPost" class="tab-content">
         <div class="job-post-card">
             <h3>Create & Manage Job Vacancies</h3>
@@ -169,13 +154,18 @@
             </form>
         </div>
 
-        
         <div class="job-post-card">
             <h3>Active Job Postings</h3>
             <p class="subtitle">Manage, edit, or delete your posted job vacancies.</p>
-            <div id="postedJobsList">
-                
-            </div>
+            <div id="postedJobsList"></div>
+        </div>
+    </div>
+
+    <div id="tab-profile" class="tab-content">
+        <div class="job-post-card">
+            <h3>Recruiter Profile</h3>
+            <p class="subtitle">View and update your registered account information. Click Edit under any field to modify and save.</p>
+            <div id="profileFieldsContainer"></div>
         </div>
     </div>
 
@@ -183,4 +173,3 @@
 
 </body>
 </html>
-assalamualikum vai ki obsta

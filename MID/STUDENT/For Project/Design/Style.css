@@ -6,7 +6,6 @@
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    
     background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 50%, #f3e8ff 100%);
     background-attachment: fixed;
     color: #1e293b;
@@ -26,7 +25,6 @@ body {
     box-shadow: 0 20px 35px -10px rgba(37, 99, 235, 0.1), 0 10px 15px -5px rgba(0, 0, 0, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.8);
 }
-
 
 .top-header {
     display: flex;
@@ -53,6 +51,7 @@ body {
     border-radius: 24px;
     display: flex;
     gap: 4px;
+    flex-wrap: wrap;
 }
 
 .nav-toggle button {
@@ -73,7 +72,6 @@ body {
     box-shadow: 0 2px 6px rgba(0,0,0,0.06);
 }
 
-
 .tab-content {
     display: none;
 }
@@ -81,7 +79,6 @@ body {
 .tab-content.active {
     display: block;
 }
-
 
 .filter-bar {
     background-color: #f8fafc;
@@ -127,7 +124,6 @@ body {
     outline: none;
     cursor: pointer;
 }
-
 
 .candidate-list {
     display: flex;
@@ -195,7 +191,6 @@ body {
 .status-shortlisted { background-color: #dcfce7; color: #15803d; }
 .status-pending { background-color: #f3f4f6; color: #4b5563; }
 .status-rejected { background-color: #ffe4e6; color: #e11d48; }
-
 
 .detail-panel {
     background-color: #f8fafc;
@@ -274,7 +269,6 @@ body {
     color: #be123c;
     border-color: #fecdd3;
 }
-
 
 .chart-card {
     background-color: #f8fafc;
@@ -355,7 +349,6 @@ body {
     font-weight: 500;
 }
 
-
 .ai-card, .job-post-card {
     background-color: #f8fafc;
     border: 1px solid #e2e8f0;
@@ -422,7 +415,6 @@ body {
     resize: vertical;
 }
 
-
 .error-text {
     color: #ef4444;
     font-size: 12px;
@@ -448,7 +440,6 @@ body {
     background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
     box-shadow: 0 6px 15px rgba(37, 99, 235, 0.35);
 }
-
 
 .job-item-card {
     background-color: #ffffff;
@@ -500,7 +491,6 @@ body {
     cursor: pointer;
 }
 
-
 .custom-alert {
     position: fixed;
     top: 20px;
@@ -521,4 +511,119 @@ body {
     15% { opacity: 1; transform: translateY(0); }
     85% { opacity: 1; transform: translateY(0); }
     100% { opacity: 0; transform: translateY(-10px); }
+}
+
+/* Registration Page Styles */
+.form-fieldset {
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    background-color: #f8fafc;
+}
+
+.form-legend {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1d4ed8;
+    padding: 0 10px;
+}
+
+.btn-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.btn-reset {
+    background-color: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    padding: 12px 24px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.2s;
+}
+
+.btn-reset:hover {
+    background-color: #e2e8f0;
+    color: #0f172a;
+}
+
+.login-redirect {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.login-redirect a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-redirect a:hover {
+    text-decoration: underline;
+}
+
+/* Profile Section Styles */
+.profile-field-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+}
+
+.profile-field-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 6px;
+}
+
+.profile-field-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 10px;
+    word-break: break-word;
+}
+
+.profile-field-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.btn-save-field {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-save-field:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-cancel-field {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
 }

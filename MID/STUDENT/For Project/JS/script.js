@@ -56,6 +56,18 @@ let jobs = [
     }
 ];
 
+const PROFILE_STORAGE_KEY = "recruiterRegisteredProfile";
+const DEFAULT_PROFILE = {
+    fullName: "",
+    email: "",
+    phone: "",
+    designation: "",
+    username: "",
+    password: ""
+};
+
+let editingProfileField = null;
+
 let selectedCandidateId = 1;
 let currentFilter = "All";
 let editingJobId = null;
@@ -65,6 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderDetailPanel();
     renderChart();
     renderJobsList();
+    renderProfileSection();
 });
 
 function switchTab(tabName, btn) {
@@ -73,6 +86,11 @@ function switchTab(tabName, btn) {
 
     btn.classList.add('active');
     document.getElementById(`tab-${tabName}`).classList.add('active');
+
+    if (tabName === 'profile') {
+        editingProfileField = null;
+        renderProfileSection();
+    }
 }
 
 function showNotification(message) {
@@ -251,8 +269,6 @@ function applyAICriteria(event) {
     switchTab('applicants', document.querySelectorAll('.tab-btn')[0]);
 }
 
-
-
 function handleJobSubmit(event) {
     event.preventDefault();
 
@@ -266,7 +282,6 @@ function handleJobSubmit(event) {
     const skills = document.getElementById("jobSkillsInput").value.trim();
     const description = document.getElementById("jobDescInput").value.trim();
 
-    
     document.querySelectorAll('.error-text').forEach(el => el.innerText = '');
 
     let isValid = true;
@@ -313,7 +328,6 @@ function handleJobSubmit(event) {
         return;
     }
 
-   
     const dateObj = new Date(deadline);
     const day = String(dateObj.getDate()).padStart(2, '0');
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -370,7 +384,6 @@ function renderJobsList() {
 
     listContainer.innerHTML = "";
     jobs.forEach(j => {
-        
         let displayDeadline = j.formattedDeadline;
         if (!displayDeadline && j.deadline) {
             const d = new Date(j.deadline);
@@ -422,4 +435,209 @@ function deleteJob(id) {
     jobs = jobs.filter(j => j.id !== id);
     renderJobsList();
     showNotification("JOB POST DELETED");
+}
+
+/* =========================================
+   Register Page Validation (Register.html)
+   ========================================= */
+function handleRegisterSubmit(event) {
+    event.preventDefault();
+
+    const fullName = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const designation = document.getElementById("designation").value.trim();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    document.querySelectorAll('.error-text').forEach(el => el.innerText = '');
+
+    let isValid = true;
+
+    if (!fullName) {
+        document.getElementById("fullNameError").innerText = "Please fill the box";
+        isValid = false;
+    }
+
+    if (!email) {
+        document.getElementById("emailError").innerText = "Please fill the box";
+        isValid = false;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById("emailError").innerText = "Please enter a valid email address";
+        isValid = false;
+    }
+
+    if (!phone) {
+        document.getElementById("phoneError").innerText = "Please fill the box";
+        isValid = false;
+    } else if (!/^[0-9+\-\s]{7,15}$/.test(phone)) {
+        document.getElementById("phoneError").innerText = "Please enter a valid phone number";
+        isValid = false;
+    }
+
+    if (!designation) {
+        document.getElementById("designationError").innerText = "Please fill the box";
+        isValid = false;
+    }
+
+    if (!username) {
+        document.getElementById("usernameError").innerText = "Please fill the box";
+        isValid = false;
+    }
+
+    if (!password) {
+        document.getElementById("passwordError").innerText = "Please fill the box";
+        isValid = false;
+    } else if (password.length < 6) {
+        document.getElementById("passwordError").innerText = "Password must be at least 6 characters";
+        isValid = false;
+    }
+
+    if (!confirmPassword) {
+        document.getElementById("confirmPasswordError").innerText = "Please fill the box";
+        isValid = false;
+    } else if (password !== confirmPassword) {
+        document.getElementById("confirmPasswordError").innerText = "Passwords do not match";
+        isValid = false;
+    }
+
+    if (!isValid) {
+        showNotification("Please fix the errors");
+        return;
+    }
+
+    const profileData = {
+        fullName,
+        email,
+        phone,
+        designation,
+        username,
+        password
+    };
+
+    localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profileData));
+    showNotification("REGISTRATION SUCCESSFUL");
+    document.getElementById("registerForm").reset();
+}
+
+function clearRegisterErrors() {
+    document.querySelectorAll('.error-text').forEach(el => el.innerText = '');
+}
+
+/* =========================================
+   Profile Section Display & Per-Field Edit
+   ========================================= */
+function getStoredProfile() {
+    const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+    if (!raw) return { ...DEFAULT_PROFILE };
+    try {
+        return { ...DEFAULT_PROFILE, ...JSON.parse(raw) };
+    } catch {
+        return { ...DEFAULT_PROFILE };
+    }
+}
+
+function escapeHtml(text) {
+    return String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function renderProfileSection() {
+    const container = document.getElementById("profileFieldsContainer");
+    if (!container) return;
+
+    const profile = getStoredProfile();
+    const fields = [
+        { key: "fullName", label: "Full Name", type: "text" },
+        { key: "email", label: "Email", type: "email" },
+        { key: "phone", label: "Phone", type: "tel" },
+        { key: "designation", label: "Designation", type: "text" },
+        { key: "username", label: "UserName", type: "text" },
+        { key: "password", label: "Password", type: "text" }
+    ];
+
+    container.innerHTML = "";
+
+    fields.forEach(field => {
+        const value = profile[field.key] || "";
+        const isEditing = editingProfileField === field.key;
+
+        const card = document.createElement("div");
+        card.className = "profile-field-card";
+
+        if (isEditing) {
+            card.innerHTML = `
+                <div class="profile-field-label">${field.label}</div>
+                <input type="${field.type}" id="profileEditInput_${field.key}" class="form-input" value="${escapeHtml(value)}">
+                <div id="profileEditError_${field.key}" class="error-text"></div>
+                <div class="profile-field-actions">
+                    <button type="button" class="btn-save-field" onclick="saveProfileField('${field.key}')">Save</button>
+                    <button type="button" class="btn-cancel-field" onclick="cancelProfileFieldEdit()">Cancel</button>
+                </div>
+            `;
+        } else {
+            card.innerHTML = `
+                <div class="profile-field-label">${field.label}</div>
+                <div class="profile-field-value">${value ? escapeHtml(value) : '<span style="color:#94a3b8; font-weight:500;">Not provided yet</span>'}</div>
+                <div class="profile-field-actions">
+                    <button type="button" class="btn-edit" onclick="startProfileFieldEdit('${field.key}')">Edit</button>
+                </div>
+            `;
+        }
+
+        container.appendChild(card);
+    });
+}
+
+function startProfileFieldEdit(fieldKey) {
+    editingProfileField = fieldKey;
+    renderProfileSection();
+    const inputEl = document.getElementById(`profileEditInput_${fieldKey}`);
+    if (inputEl) inputEl.focus();
+}
+
+function cancelProfileFieldEdit() {
+    editingProfileField = null;
+    renderProfileSection();
+}
+
+function saveProfileField(fieldKey) {
+    const inputEl = document.getElementById(`profileEditInput_${fieldKey}`);
+    const errorEl = document.getElementById(`profileEditError_${fieldKey}`);
+    if (!inputEl) return;
+
+    const newVal = inputEl.value.trim();
+    if (errorEl) errorEl.innerText = "";
+
+    if (!newVal) {
+        if (errorEl) errorEl.innerText = "Please fill the box";
+        return;
+    }
+
+    if (fieldKey === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newVal)) {
+        if (errorEl) errorEl.innerText = "Please enter a valid email address";
+        return;
+    }
+
+    if (fieldKey === "phone" && !/^[0-9+\-\s]{7,15}$/.test(newVal)) {
+        if (errorEl) errorEl.innerText = "Please enter a valid phone number";
+        return;
+    }
+
+    if (fieldKey === "password" && newVal.length < 6) {
+        if (errorEl) errorEl.innerText = "Password must be at least 6 characters";
+        return;
+    }
+
+    const profile = getStoredProfile();
+    profile[fieldKey] = newVal;
+    localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
+
+    editingProfileField = null;
+    renderProfileSection();
+    showNotification("PROFILE UPDATED");
 }
